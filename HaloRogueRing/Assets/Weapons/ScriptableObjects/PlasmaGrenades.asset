@@ -22,4 +22,4 @@ MonoBehaviour:
   minTimeAfterThrow: 1.5
   timeAfterRest: 0.5
   plasmaFuseTime: 3
-  worldPrefab: {fileID: 1073202201768746590, guid: f47264123e03baa4f8eb4ef8e6511a74, type: 3}
+  worldPrefab: {fileID: 1417929473943304658, guid: 3d05def3ffe2a3047a85b2481f8e9abb, type: 3}

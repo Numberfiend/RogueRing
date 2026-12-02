@@ -3,10 +3,23 @@ using UnityEngine.Events;
 
 public class EnemyGrenadeThrower : MonoBehaviour
 {
+    
     [Header("Grenade")]
     [SerializeField] private GrenadeData grenadeData;
     [SerializeField] private Transform throwPoint;
     [SerializeField] private int grenadeCount = 2;
+
+    [SerializeField] private bool canThrowGrenades = true;
+    [Range(0f, 1f)]
+    [SerializeField] private float chanceToCarryGrenades = 1f;
+    [SerializeField] private int maxGrenades = 2;
+    [SerializeField] private float rechargeTime = 30f;
+    [Range(0f, 1f)]
+    [SerializeField] private float campThrowChance = 0.1f;
+    [Range(0f, 1f)]
+    [SerializeField] private float coverFlushChance = 1f;
+    private bool carriesGrenades = true;
+    private float rechargeTimer;
 
     [Header("Timing")]
     [SerializeField] private float initialDelay = 4f;
@@ -55,12 +68,28 @@ public class EnemyGrenadeThrower : MonoBehaviour
     private void Start()
     {
         cooldownTimer = initialDelay;
+        carriesGrenades = canThrowGrenades && (chanceToCarryGrenades >= 1f || Random.value < chanceToCarryGrenades);
+        grenadeCount = carriesGrenades ? Mathf.Min(grenadeCount, maxGrenades) : 0;
     }
 
     private void Update()
     {
         if (cooldownTimer > 0f)
             cooldownTimer -= Time.deltaTime;
+
+        if (carriesGrenades && grenadeCount < maxGrenades)
+        {
+            rechargeTimer += Time.deltaTime;
+            if (rechargeTimer >= rechargeTime)
+            {
+                rechargeTimer = 0f;
+                grenadeCount++;
+            }
+        }
+        else
+        {
+            rechargeTimer = 0f;
+        }
 
         if (!isWindingUp) return;
 
@@ -97,6 +126,8 @@ public class EnemyGrenadeThrower : MonoBehaviour
             campTimer = 0f;
         }
 
+
+
         if (grenadeCount <= 0 || cooldownTimer > 0f) return;
 
         decisionTimer -= Time.deltaTime;
@@ -108,11 +139,13 @@ public class EnemyGrenadeThrower : MonoBehaviour
         if (canSeeTarget)
         {
             bool camping = campTimer >= campTime;
-            if (!camping && Random.value >= randomThrowChance) return;
+            float chance = camping ? campThrowChance : randomThrowChance;
+            if (Random.value >= chance) return;
             aimPoint = target.position;
         }
         else if (Time.time - lastSeenTime <= coverFlushWindow)
         {
+            if (Random.value >= coverFlushChance) return;
             aimPoint = lastKnownPosition; 
         }
         else

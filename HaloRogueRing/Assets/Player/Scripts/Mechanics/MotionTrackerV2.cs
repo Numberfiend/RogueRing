@@ -43,7 +43,7 @@ public class MotionTrackerV2 : MonoBehaviour
                 continue;
             float speed = rb.linearVelocity.magnitude;
 
-            if(speed == movementThreshold)
+            if(speed <= movementThreshold)
             {
                 detectedEnemies.Add(hit.transform);
                 if (!trackedEnemies.Contains(hit.transform))
