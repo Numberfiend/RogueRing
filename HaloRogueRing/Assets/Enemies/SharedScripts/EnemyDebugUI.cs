@@ -1,15 +1,25 @@
+using System.Xml;
 using TMPro;
 using UnityEngine;
 
 public class EnemyDebugUI : MonoBehaviour
 {
     [SerializeField] private EnemyHealth enemyHealth;
+    private EliteAI currentState;
     [SerializeField] private TextMeshProUGUI debugText;
+
+    private GruntAI grunt;
+    private EliteAI elite;
 
     private Camera playerCam;
     private void Start()
     {
         playerCam = Camera.main;
+        if (enemyHealth != null)
+        {
+            enemyHealth.TryGetComponent(out grunt);
+            enemyHealth.TryGetComponent(out elite);
+        }
     }
 
     private void Update()
@@ -31,7 +41,17 @@ public class EnemyDebugUI : MonoBehaviour
             "\nHP: " +
             enemyHealth.CurrentHealth +
             " / " +
-            data.maxHealth;
+            data.maxHealth +
+            "\nState: " +
+            GetStateName();
+    }
+
+    private string GetStateName()
+    {
+        if (enemyHealth.IsDead) return "Dead";
+        if (grunt != null) return grunt.CurrentState.ToString();
+        if (elite != null) return elite.CurrentState.ToString();
+        return "-";
     }
 
     private void FaceCamera()

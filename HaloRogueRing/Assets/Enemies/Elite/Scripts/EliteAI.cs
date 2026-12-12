@@ -11,12 +11,17 @@ public class EliteAI : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics() => allElites.Clear();
 
-    private enum EliteState { Wait, Alert, Fight, Search, Retreat }
+    [Header("State")]
+    [SerializeField] private AiActions startingState = AiActions.Wait;
+    private AiActions currentState;
+    public AiActions CurrentState => currentState;
+
+    //public enum EliteState { Wait, Alert, Fight, Search, Retreat }
     private enum SearchPhase { GoToLastKnown, GoToPoint, WaitAtPoint, ReturnHome }
 
-    [Header("State")]
-    [SerializeField] private EliteState startingState = EliteState.Wait;
-    private EliteState currentState;
+    //[Header("State")]
+    //[SerializeField] private EliteState startingState = EliteState.Wait;
+    //public EliteState currentState;
 
     [Header("Perception")]
     [SerializeField] private float sightRange = 30f;
@@ -169,11 +174,11 @@ public class EliteAI : MonoBehaviour
 
         switch (currentState)
         {
-            case EliteState.Wait: Wait(); break;
-            case EliteState.Alert: Alert(); break;
-            case EliteState.Fight: Fight(); break;
-            case EliteState.Search: Search(); break;
-            case EliteState.Retreat: Retreat(); break;
+            case AiActions.Wait: Wait(); break;
+            case AiActions.Alert: Alert(); break;
+            case AiActions.Fight: Fight(); break;
+            case AiActions.Search: Search(); break;
+            case AiActions.Retreat: Retreat(); break;
         }
     }
 
@@ -199,24 +204,24 @@ public class EliteAI : MonoBehaviour
 
     private void UpdateShieldState()
     {
-        if (currentState == EliteState.Retreat)
+        if (currentState == AiActions.Retreat)
         {
             if (enemyHealth.ShieldPercentage >= shieldRecoveryThreshold)
             {
                 //lastSeenTime = Time.time; 
                 RememberPlayer();
-                SetState(EliteState.Fight);
+                SetState(AiActions.Fight);
             }
         }
         else if (enemyHealth.CurrentShield <= 0f)
         {
-            SetState(EliteState.Retreat);
+            SetState(AiActions.Retreat);
         }
     }
 
    
 
-    private void SetState(EliteState newState)
+    private void SetState(AiActions newState)
     {
         if (currentState == newState) return;
 
@@ -225,37 +230,37 @@ public class EliteAI : MonoBehaviour
         EnterState(newState);
     }
 
-    private void EnterState(EliteState state)
+    private void EnterState(AiActions state)
     {
-        if (state != EliteState.Fight && grenadeThrower != null)
+        if (state != AiActions.Fight && grenadeThrower != null)
             grenadeThrower.CancelThrow();
 
         agent.speed = baseSpeed;
         agent.updateRotation =
-            state != EliteState.Alert &&
-            state != EliteState.Fight &&
-            state != EliteState.Retreat;
+            state != AiActions.Alert &&
+            state != AiActions.Fight &&
+            state != AiActions.Retreat;
 
         eliteCombat.StopFiring();
 
         switch (state)
         {
-            case EliteState.Wait:
+            case AiActions.Wait:
                 agent.isStopped = true;
                 break;
 
-            case EliteState.Alert:
+            case AiActions.Alert:
                 agent.isStopped = true;
                 alertTimer = alertDuration;
                 break;
 
-            case EliteState.Fight:
+            case AiActions.Fight:
                 combatTimer = 0f;
                 strafeTimer = Random.Range(strafeIntervalMin, strafeIntervalMax);
                 agent.isStopped = false;
                 break;
 
-            case EliteState.Search:
+            case AiActions.Search:
                 searchPhase = SearchPhase.GoToLastKnown;
                 searchPointsVisited = 0;
                 searchTimer = 0f;
@@ -263,7 +268,7 @@ public class EliteAI : MonoBehaviour
                 agent.SetDestination(lastKnownPlayerPosition);
                 break;
 
-            case EliteState.Retreat:
+            case AiActions.Retreat:
                 
                 RememberPlayer();
                 retreatTimer = 0f;
@@ -283,7 +288,7 @@ public class EliteAI : MonoBehaviour
             return;
 
         RememberPlayer();
-        SetState(EliteState.Alert);
+        SetState(AiActions.Alert);
         BroadcastPlayerLocation();
     }
 
@@ -296,7 +301,7 @@ public class EliteAI : MonoBehaviour
 
         alertTimer -= Time.deltaTime;
         if (alertTimer <= 0f)
-            SetState(EliteState.Fight);
+            SetState(AiActions.Fight);
     }
 
     
@@ -337,7 +342,7 @@ public class EliteAI : MonoBehaviour
             ChaseLastKnownPosition();
 
             if (Time.time - lastSeenTime >= memoryDuration)
-                SetState(EliteState.Search);
+                SetState(AiActions.Search);
         }
     }
 
@@ -501,7 +506,7 @@ public class EliteAI : MonoBehaviour
         if (CanSeePlayer(true))
         {
             RememberPlayer();
-            SetState(EliteState.Fight);
+            SetState(AiActions.Fight);
             return;
         }
 
@@ -546,7 +551,7 @@ public class EliteAI : MonoBehaviour
 
             case SearchPhase.ReturnHome:
                 if (AINavigation.HasArrived(agent))
-                    SetState(EliteState.Wait);
+                    SetState(AiActions.Wait);
                 break;
         }
     }
@@ -621,10 +626,10 @@ public class EliteAI : MonoBehaviour
         lastKnownPlayerPosition = playerPosition;
         lastSeenTime = Time.time;
 
-        if (currentState == EliteState.Wait ||
-            currentState == EliteState.Search)
+        if (currentState == AiActions.Wait ||
+            currentState == AiActions.Search)
         {
-            SetState(EliteState.Alert);
+            SetState(AiActions.Alert);
             BroadcastPlayerLocation();
         }
     }
@@ -684,7 +689,7 @@ public class EliteAI : MonoBehaviour
 
     private bool UpdateGrenadeAvoidance()
     {
-        if (currentState == EliteState.Wait)
+        if (currentState == AiActions.Wait)
         {
             if (avoidingGrenade) StopAvoidingGrenade();
             return false;
@@ -734,9 +739,9 @@ public class EliteAI : MonoBehaviour
         avoidingGrenade = false;
         threatGrenade = null;
         agent.updateRotation =
-            currentState != EliteState.Alert &&
-            currentState != EliteState.Fight &&
-            currentState != EliteState.Retreat;
+            currentState != AiActions.Alert &&
+            currentState != AiActions.Fight &&
+            currentState != AiActions.Retreat;
     }
 
 }

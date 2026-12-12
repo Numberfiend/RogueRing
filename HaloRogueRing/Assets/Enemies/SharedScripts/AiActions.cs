@@ -12,5 +12,6 @@ public enum AiActions
    Charge,
    Avoid,
    Uncover,
-   Guard
+   Guard,
+   Retreat
 }

@@ -2208,7 +2208,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ef94d54b83852b41b224521959b30eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EliteAI
-  startingState: 0
+  startingState: 2
   sightRange: 30
   visionCone: 150
   eyeHeight: 1.7
@@ -5825,7 +5825,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ef94d54b83852b41b224521959b30eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EliteAI
-  startingState: 0
+  startingState: 2
   sightRange: 30
   visionCone: 150
   eyeHeight: 1.7
