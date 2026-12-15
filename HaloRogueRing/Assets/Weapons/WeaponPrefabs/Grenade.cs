@@ -318,16 +318,31 @@ public class Grenade : MonoBehaviour
     }
 
     
+    //public void PrepareAsCarried()
+    //{
+      //  isCarried = true;
+        //if (rb == null) rb = GetComponent<Rigidbody>();
+        //rb.isKinematic = true;
+
+//        Collider col = GetComponent<Collider>();
+  //      if (col != null) col.enabled = false;
+    //}
+
     public void PrepareAsCarried()
     {
         isCarried = true;
-        if (rb == null) rb = GetComponent<Rigidbody>();
+
+        if (rb == null)
+            rb = GetComponent<Rigidbody>();
+
         rb.isKinematic = true;
+        rb.useGravity = false;
+        rb.detectCollisions = false;
+        rb.interpolation = RigidbodyInterpolation.None; 
 
-        Collider col = GetComponent<Collider>();
-        if (col != null) col.enabled = false;
+        foreach (Collider c in GetComponentsInChildren<Collider>())
+            c.enabled = false;
     }
-
     public void Detonate() => Explode();
 }
 

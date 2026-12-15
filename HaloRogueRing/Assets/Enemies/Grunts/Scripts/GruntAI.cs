@@ -712,6 +712,7 @@ public class GruntAI : MonoBehaviour
 
     private void SpawnSuicideGrenades()
     {
+        Debug.Log(name + " spawning suicide grenades");
         if (plasmaGrenadeData == null)
         {
             Debug.LogError(gameObject.name + " has no Plasma Grenade Data assigned.", this);
