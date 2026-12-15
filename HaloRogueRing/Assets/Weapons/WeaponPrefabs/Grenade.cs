@@ -43,9 +43,12 @@ public class Grenade : MonoBehaviour
     private bool isGrounded;
     private float groundTime;
 
+    private CommonGrenadeAudio grenadeAudio;
+
     [SerializeField] private float groundDrag = 4f;
     private void Awake()
     {
+        grenadeAudio = GetComponent<CommonGrenadeAudio>();
         rb = GetComponent<Rigidbody>();
     }
 
@@ -210,32 +213,41 @@ public class Grenade : MonoBehaviour
 
         hasExploded = true;
 
-        Collider[] hitColliders = Physics.OverlapSphere(
-            transform.position,
-            grenadeData.explosionRadius
-        );
-
-        HashSet<PlayerHealth> damagedPlayers = new HashSet<PlayerHealth>();
-        HashSet<EnemyHealth> damagedEnemies = new HashSet<EnemyHealth>();
-
-        foreach (Collider hitCollider in hitColliders)
+        if (grenadeAudio != null)
         {
-            PlayerHealth playerHealth = hitCollider.GetComponentInParent<PlayerHealth>();
-            if (playerHealth != null)
+            if (grenadeData.grenadeType == GrenadeType.Plasma)
+                grenadeAudio.OnPlasExplode();
+            else
+                grenadeAudio.OnFragExplode();
+
+
+            Collider[] hitColliders = Physics.OverlapSphere(
+                transform.position,
+                grenadeData.explosionRadius
+            );
+
+            HashSet<PlayerHealth> damagedPlayers = new HashSet<PlayerHealth>();
+            HashSet<EnemyHealth> damagedEnemies = new HashSet<EnemyHealth>();
+
+            foreach (Collider hitCollider in hitColliders)
             {
-                if (damagedPlayers.Add(playerHealth))
-                    playerHealth.TakeDamage(CalculateDamage(playerHealth.transform.position));
-                continue;
+                PlayerHealth playerHealth = hitCollider.GetComponentInParent<PlayerHealth>();
+                if (playerHealth != null)
+                {
+                    if (damagedPlayers.Add(playerHealth))
+                        playerHealth.TakeDamage(CalculateDamage(playerHealth.transform.position));
+                    continue;
+                }
+
+                EnemyHealth enemyHealth = hitCollider.GetComponentInParent<EnemyHealth>();
+                if (enemyHealth != null && damagedEnemies.Add(enemyHealth))
+                    enemyHealth.TakeDamage(CalculateDamage(enemyHealth.transform.position));
             }
 
-            EnemyHealth enemyHealth = hitCollider.GetComponentInParent<EnemyHealth>();
-            if (enemyHealth != null && damagedEnemies.Add(enemyHealth))
-                enemyHealth.TakeDamage(CalculateDamage(enemyHealth.transform.position));
+            Debug.Log(grenadeData.grenadeName + " exploded!");
+
+            Destroy(gameObject);
         }
-
-        Debug.Log(grenadeData.grenadeName + " exploded!");
-
-        Destroy(gameObject);
     }
 
     private float CalculateDamage(Vector3 targetPosition)

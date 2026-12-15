@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f684e64925d5ac549ab468b90787a753, type: 3}
       propertyPath: m_Name
-      value: fraggy
+      value: fraggy1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -65,6 +65,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f684e64925d5ac549ab468b90787a753, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8224782975115340965}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f684e64925d5ac549ab468b90787a753, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 357871757915158482}
   m_SourcePrefab: {fileID: 100100000, guid: f684e64925d5ac549ab468b90787a753, type: 3}
 --- !u!1 &583138348890482294 stripped
 GameObject:
@@ -133,3 +136,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Grenade
   grenadeData: {fileID: 11400000, guid: 8a9f3772e5bc8464aa21d3cf725777a9, type: 2}
   groundDrag: 2
+--- !u!114 &357871757915158482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 583138348890482294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 128af4494a5d15a40bf54864fb042644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CommonGrenadeAudio
+  plasmaExplodeEvent:
+    Guid:
+      Data1: -1116275692
+      Data2: 1126850235
+      Data3: 1840679606
+      Data4: -2094649122
+    Path: event:/WeaponEvents/Grenades/PlasExplode
+  fragExplodeEvent:
+    Guid:
+      Data1: 926184598
+      Data2: 1153019798
+      Data3: -548559701
+      Data4: 924035231
+    Path: event:/WeaponEvents/Grenades/FragExplode
