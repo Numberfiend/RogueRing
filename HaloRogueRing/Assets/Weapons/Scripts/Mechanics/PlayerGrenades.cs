@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerInput))]
@@ -7,6 +8,9 @@ public class PlayerGrenades : MonoBehaviour
     [Header("Grenade Data")]
     [SerializeField] private GrenadeData humanFragData;
     [SerializeField] private GrenadeData plasmaGrenadeData;
+
+    public UnityEvent OnFragThrow;
+    public UnityEvent OnPlasThrow;
 
     [Header("Throwing")]
     [SerializeField] private Transform grenadeThrowPoint;
@@ -158,6 +162,9 @@ public class PlayerGrenades : MonoBehaviour
             grenadeThrowPoint.rotation
         );
 
+        
+      
+
         Grenade grenade = grenadeObject.GetComponent<Grenade>();
 
         if (grenade == null)
@@ -174,6 +181,16 @@ public class PlayerGrenades : MonoBehaviour
             Vector3.up * (upwardForce / throwForce);
 
         throwDirection.Normalize();
+        
+        if (currentGrenadeData.grenadeName == "M9 HE-DP Grenade")
+        {
+            Debug.Log("sound played");
+            OnFragThrow?.Invoke();
+        }
+        else if (currentGrenadeData.grenadeName == "PlasmaGrenade")
+        {
+            OnPlasThrow?.Invoke();
+        }
 
         grenade.Throw(throwDirection * throwForce);
 
@@ -199,4 +216,6 @@ public class PlayerGrenades : MonoBehaviour
     {
         return usingPlasmaGrenade;
     }
+
+    
 }

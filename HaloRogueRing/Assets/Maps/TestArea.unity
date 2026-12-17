@@ -4738,6 +4738,36 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerGrenades
   humanFragData: {fileID: 11400000, guid: 8a9f3772e5bc8464aa21d3cf725777a9, type: 2}
   plasmaGrenadeData: {fileID: 11400000, guid: fa94cbffe6e12de449f31f7818399f98, type: 2}
+  OnFragThrow:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 881172714}
+        m_TargetAssemblyTypeName: TempPlayerAudio, Assembly-CSharp
+        m_MethodName: PlayFragThrow
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnPlasThrow:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 881172714}
+        m_TargetAssemblyTypeName: TempPlayerAudio, Assembly-CSharp
+        m_MethodName: PlayPlasThrow
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   grenadeThrowPoint: {fileID: 1868653183}
   throwForce: 15
   upwardForce: 2

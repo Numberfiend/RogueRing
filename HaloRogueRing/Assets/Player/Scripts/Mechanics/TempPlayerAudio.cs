@@ -8,6 +8,9 @@ public class TempPlayerAudio : MonoBehaviour
     private EventInstance shieldLow;
     private EventInstance shieldRecharge;
 
+    private EventInstance plasThrow;
+    private EventInstance fragThrow;
+
     private void Start()
     {
         shieldDepleted = RuntimeManager.CreateInstance(
@@ -20,6 +23,14 @@ public class TempPlayerAudio : MonoBehaviour
 
         shieldRecharge = RuntimeManager.CreateInstance(
             "event:/ShieldEvents/ShieldCharging"
+        );
+
+        plasThrow = RuntimeManager.CreateInstance(
+            "event:/WeaponEvents/Grenades/PlasThrow"
+        );
+
+        fragThrow = RuntimeManager.CreateInstance(
+            "event:/WeaponEvents/Grenades/FragThrow"
         );
     }
 
@@ -63,5 +74,15 @@ public class TempPlayerAudio : MonoBehaviour
         shieldDepleted.release();
         shieldLow.release();
         shieldRecharge.release();
+    }
+
+    public void PlayFragThrow()
+    {
+        fragThrow.start();
+    }
+
+    public void PlayPlasThrow()
+    {
+        plasThrow.start();
     }
 }
